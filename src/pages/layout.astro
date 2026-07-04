@@ -1,0 +1,425 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout baslik="Layout Sistemi — Astro Kılavuzu">
+    <div class="sayfa-header">
+        <h1>🏗️ Layout Sistemi</h1>
+        <p>Ortak çerçeveyi bir kere yaz, her sayfada otomatik kullan.</p>
+    </div>
+
+    <!-- PROBLEM -->
+    <section class="bolum">
+        <h2>❌ Problem</h2>
+        <p class="bolum-aciklama">
+            Layout olmadan her sayfada aynı şeyleri tekrar yazarsın:
+        </p>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">Her sayfada tekrar eden kod 😩</div>
+            <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;...&lt;/title&gt;
+    &lt;link href="font.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+
+    &lt;!-- içerik --&gt;
+
+    &lt;footer&gt;...&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <p class="sonuc-text">
+            10 sayfan varsa → 10 kez kopyala. Footer'ı değiştirmek istersen → 10
+            dosya aç. 😵
+        </p>
+    </section>
+
+    <!-- ÇÖZÜM -->
+    <section class="bolum vurgu">
+        <h2>✅ Çözüm: Layout</h2>
+        <p class="bolum-aciklama">
+            Ortak yapıyı bir kere yaz, değişen kısmı <code>&lt;slot /&gt;</code> ile
+            boş bırak.
+        </p>
+
+        <div class="diagram">
+            <div class="diagram-kutu">
+                <div class="diagram-baslik">Layout.astro</div>
+                <div class="diagram-icerik">
+                    <div class="diagram-parca fixed">
+                        &lt;html&gt;, &lt;head&gt;
+                    </div>
+                    <div class="diagram-parca fixed">Navbar</div>
+                    <div class="diagram-parca slot">
+                        &lt;slot /&gt; ← her sayfa buraya içerik koyar
+                    </div>
+                    <div class="diagram-parca fixed">Footer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NASIL YAPILIR -->
+    <section class="bolum">
+        <h2>1️⃣ Layout Dosyası Oluştur</h2>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/layouts/Layout.astro</div>
+            <pre><code>---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const {'{ baslik }'} = Astro.props;  // props ile başlık al
+---
+
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;{'{baslik}'}&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;Navbar /&gt;
+    &lt;main&gt;
+      &lt;slot /&gt;    &lt;!-- sayfa içeriği buraya gelir --&gt;
+    &lt;/main&gt;
+    &lt;Footer /&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+    </section>
+
+    <section class="bolum">
+        <h2>2️⃣ Sayfada Kullan</h2>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/pages/hakkimda.astro</div>
+            <pre><code>---
+import Layout from '../layouts/Layout.astro';
+---
+
+&lt;Layout baslik="Hakkımda"&gt;
+  &lt;h1&gt;Merhaba!&lt;/h1&gt;
+  &lt;p&gt;Bu içerik slot'a gider.&lt;/p&gt;
+&lt;/Layout&gt;</code></pre>
+        </div>
+
+        <p class="sonuc-text">
+            Sayfa sadece kendi içeriğine odaklanır. Navbar, footer, head → hepsi
+            Layout'tan otomatik gelir.
+        </p>
+    </section>
+
+    <!-- BU PROJEDEKİ LAYOUT -->
+    <section class="bolum">
+        <h2>3️⃣ Bu Projedeki Layout</h2>
+        <p class="bolum-aciklama">
+            Şu an bu siteyi gördüğün haliyle Layout çalışıyor. Üstteki navbar ve
+            alttaki footer Layout'tan geliyor.
+        </p>
+
+        <div class="canli-ornek">
+            <div class="canli-parca">
+                <span class="etiket">Layout'tan → </span>
+                <span>Navbar (üstte gördüğün menü)</span>
+            </div>
+            <div class="canli-parca aktif">
+                <span class="etiket">Sayfadan → </span>
+                <span>Bu içerik (şu an okuyorsun)</span>
+            </div>
+            <div class="canli-parca">
+                <span class="etiket">Layout'tan → </span>
+                <span>Footer (aşağı kaydır, göreceksin)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROPS İLE BAŞLIK -->
+    <section class="bolum">
+        <h2>4️⃣ Props ile Her Sayfaya Farklı Başlık</h2>
+        <p class="bolum-aciklama">
+            Layout'a prop göndererek her sayfanın <code>&lt;title&gt;</code>'ını
+            değiştirirsin.
+        </p>
+
+        <div class="esleme">
+            <div class="esleme-satir">
+                <span class="dosya-yol">&lt;Layout baslik="Ana Sayfa"&gt;</span>
+                <span class="ok">→</span>
+                <span class="url">&lt;title&gt;Ana Sayfa&lt;/title&gt;</span>
+            </div>
+            <div class="esleme-satir">
+                <span class="dosya-yol">&lt;Layout baslik="Blog"&gt;</span>
+                <span class="ok">→</span>
+                <span class="url">&lt;title&gt;Blog&lt;/title&gt;</span>
+            </div>
+            <div class="esleme-satir">
+                <span class="dosya-yol">&lt;Layout&gt;</span>
+                <span class="ok">→</span>
+                <span class="url"
+                    >&lt;title&gt;Astro Kılavuzu&lt;/title&gt; (varsayılan)</span
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- ÖZET -->
+    <div class="ozet-kutu">
+        <h3>📋 Özet</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kavram</th>
+                    <th>Açıklama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Layout</td>
+                    <td
+                        >Sayfaları saran ortak çerçeve (<code>&lt;html&gt;</code
+                        >, navbar, footer)</td
+                    >
+                </tr>
+                <tr>
+                    <td><code>&lt;slot /&gt;</code></td>
+                    <td>Sayfanın kendi içeriğinin yerleşeceği boşluk</td>
+                </tr>
+                <tr>
+                    <td>Props</td>
+                    <td>Her sayfaya farklı başlık/meta bilgisi vermek için</td>
+                </tr>
+                <tr>
+                    <td>Fayda</td>
+                    <td>Bir yerde değişiklik yap → tüm sayfalar güncellenir</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</Layout>
+
+<style>
+    .sayfa-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .sayfa-header h1 {
+        font-size: 1.8rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .sayfa-header p {
+        color: #64748b;
+    }
+
+    .bolum {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .bolum h2 {
+        font-size: 1.2rem;
+        color: #1f2937;
+        margin-bottom: 0.75rem;
+    }
+
+    .bolum-aciklama {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .vurgu {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+    }
+
+    /* Kod kutusu */
+    .kod-kutu {
+        margin: 0.75rem 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .kod-baslik {
+        padding: 0.4rem 0.75rem;
+        background: #eef2ff;
+        color: #6366f1;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .kod-kutu pre {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    .sonuc-text {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        color: #475569;
+    }
+
+    /* Diagram */
+    .diagram {
+        display: flex;
+        justify-content: center;
+    }
+
+    .diagram-kutu {
+        width: 100%;
+        max-width: 400px;
+        border: 2px solid #6366f1;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .diagram-baslik {
+        background: #6366f1;
+        color: white;
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    .diagram-icerik {
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .diagram-parca {
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .diagram-parca.fixed {
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+    .diagram-parca.slot {
+        background: #fef3c7;
+        color: #92400e;
+        border: 2px dashed #f59e0b;
+        font-weight: 500;
+    }
+
+    /* Canlı örnek */
+    .canli-ornek {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .canli-parca {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: #475569;
+    }
+
+    .canli-parca.aktif {
+        border-color: #6366f1;
+        background: #eef2ff;
+    }
+
+    .etiket {
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: #6366f1;
+    }
+
+    /* Eşleme */
+    .esleme {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    .esleme-satir {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8rem;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .esleme-satir:last-child {
+        border-bottom: none;
+    }
+
+    .dosya-yol {
+        color: #475569;
+        font-family: monospace;
+        font-size: 0.8rem;
+    }
+
+    .ok {
+        color: #6366f1;
+        font-weight: 700;
+    }
+
+    .url {
+        color: #6366f1;
+        font-family: monospace;
+        font-size: 0.8rem;
+    }
+
+    /* Özet */
+    .ozet-kutu {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+    }
+
+    .ozet-kutu h3 {
+        color: #1f2937;
+        margin-bottom: 1rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+
+    th {
+        text-align: left;
+        padding: 0.5rem;
+        border-bottom: 1px solid #c7d2fe;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+    td {
+        padding: 0.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+    }
+</style>

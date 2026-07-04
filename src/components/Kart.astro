@@ -1,0 +1,34 @@
+---
+const { baslik } = Astro.props;
+---
+
+<div class="kart">
+    <h3 class="kart-baslik">{baslik}</h3>
+    <div class="kart-icerik">
+        <slot />
+    </div>
+</div>
+
+<style>
+    .kart {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin: 0.75rem 0;
+        overflow: hidden;
+    }
+
+    .kart-baslik {
+        margin: 0;
+        padding: 0.6rem 1rem;
+        background: #6366f1;
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .kart-icerik {
+        padding: 1rem;
+        color: #374151;
+        font-size: 0.9rem;
+    }
+</style>

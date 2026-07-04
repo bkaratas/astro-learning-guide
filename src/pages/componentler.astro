@@ -1,0 +1,336 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Baslik from "../components/Baslik.astro";
+import Kutu from "../components/Kutu.astro";
+import Kart from "../components/Kart.astro";
+---
+
+<Layout baslik="Componentler — Astro Kılavuzu">
+    <div class="sayfa-header">
+        <h1>🧩 Componentler</h1>
+        <p>
+            Astro'da component = tekrar kullanılabilir bir HTML parçası. Bir
+            kere yaz, her yerde kullan.
+        </p>
+    </div>
+
+    <!-- ADIM 1 -->
+    <section class="adim">
+        <div class="adim-header">
+            <span class="adim-no">1</span>
+            <h2>En Basit Component</h2>
+        </div>
+        <div class="aciklama">
+            <p>
+                Bir <code>.astro</code> dosyası oluştur, içine HTML yaz. Başka dosyada
+                <code>import</code> edip <code>&lt;Navbar /&gt;</code> gibi kullan.
+                Bu kadar.
+            </p>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/components/Navbar.astro</div>
+            <pre><code>&lt;nav&gt;
+  &lt;a href="/"&gt;Ana Sayfa&lt;/a&gt;
+  &lt;a href="/blog"&gt;Blog&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">Kullanımı (herhangi bir sayfa)</div>
+            <pre><code>---
+import Navbar from '../components/Navbar.astro';
+---
+&lt;Navbar /&gt;</code></pre>
+        </div>
+        <div class="sonuc">
+            <div class="sonuc-baslik">Sonuç:</div>
+            <Navbar />
+        </div>
+    </section>
+
+    <!-- ADIM 2 -->
+    <section class="adim">
+        <div class="adim-header">
+            <span class="adim-no">2</span>
+            <h2>Props — Dışarıdan Veri Gönderme</h2>
+        </div>
+        <div class="aciklama">
+            <p>
+                Component'e kısa veri göndermek istiyorsan <strong>props</strong
+                > kullanırsın. HTML attribute'u gibi yazarsın.
+            </p>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/components/Baslik.astro</div>
+            <pre><code>---
+const &#123; yazi &#125; = Astro.props;
+---
+&lt;h2 class="baslik"&gt;&#123;yazi&#125;&lt;/h2&gt;</code></pre>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">Kullanımı</div>
+            <pre><code>&lt;Baslik yazi="Merhaba Dünya" /&gt;
+&lt;Baslik yazi="Farklı Başlık" /&gt;</code></pre>
+        </div>
+        <div class="sonuc">
+            <div class="sonuc-baslik">Sonuç:</div>
+            <Baslik yazi="Merhaba Dünya" />
+            <Baslik yazi="Farklı Başlık" />
+        </div>
+    </section>
+
+    <!-- ADIM 3 -->
+    <section class="adim">
+        <div class="adim-header">
+            <span class="adim-no">3</span>
+            <h2>Slot — İçine HTML Koyma</h2>
+        </div>
+        <div class="aciklama">
+            <p>
+                Component'in içine uzun HTML içerik koymak istiyorsan <strong
+                    >slot</strong
+                > kullanırsın. Component'in içinde <code>&lt;slot /&gt;</code> yaz
+                — dışarıdan koyulan her şey oraya yerleşir.
+            </p>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/components/Kutu.astro</div>
+            <pre><code>&lt;div class="kutu"&gt;
+  &lt;slot /&gt;  &lt;!-- buraya dışarıdan ne koyarsan o gelir --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">Kullanımı</div>
+            <pre><code>&lt;Kutu&gt;
+  &lt;p&gt;İstediğin HTML'i koyabilirsin&lt;/p&gt;
+&lt;/Kutu&gt;</code></pre>
+        </div>
+        <div class="sonuc">
+            <div class="sonuc-baslik">Sonuç:</div>
+            <Kutu>
+                <p>
+                    Bu paragraf <strong>Kutu</strong> component'inin slot'una yerleşti.
+                </p>
+            </Kutu>
+            <Kutu>
+                <ul>
+                    <li>Liste de koyabilirsin</li>
+                    <li>Ne istersen onu koyarsın</li>
+                </ul>
+            </Kutu>
+        </div>
+    </section>
+
+    <!-- ADIM 4 -->
+    <section class="adim">
+        <div class="adim-header">
+            <span class="adim-no">4</span>
+            <h2>Props + Slot Birlikte</h2>
+        </div>
+        <div class="aciklama">
+            <p>
+                Gerçek component'ler genelde ikisini birden kullanır. Kısa veri
+                → prop, uzun içerik → slot.
+            </p>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/components/Kart.astro</div>
+            <pre><code>---
+const &#123; baslik &#125; = Astro.props;
+---
+&lt;div class="kart"&gt;
+  &lt;h3&gt;&#123;baslik&#125;&lt;/h3&gt;  &lt;!-- props'tan --&gt;
+  &lt;div&gt;&lt;slot /&gt;&lt;/div&gt;  &lt;!-- slot'tan --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="kod-kutu">
+            <div class="kod-baslik">Kullanımı</div>
+            <pre><code>&lt;Kart baslik="Profil"&gt;
+  &lt;p&gt;İçerik buraya&lt;/p&gt;
+&lt;/Kart&gt;</code></pre>
+        </div>
+        <div class="sonuc">
+            <div class="sonuc-baslik">Sonuç:</div>
+            <Kart baslik="Profil Kartı">
+                <p>İsim: Berat</p>
+                <p>Konu: Astro öğreniyorum</p>
+            </Kart>
+            <Kart baslik="Özet">
+                <p><strong>Props</strong> = kısa veri gönder</p>
+                <p><strong>Slot</strong> = HTML içerik koy</p>
+                <p><strong>İkisi birlikte</strong> = gerçek dünya kullanımı</p>
+            </Kart>
+        </div>
+    </section>
+
+    <div class="ozet-kutu">
+        <h3>📋 Özet</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kavram</th>
+                    <th>Ne İşe Yarar</th>
+                    <th>Nasıl Kullanılır</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Component</td>
+                    <td>Tekrar kullanılabilir HTML parçası</td>
+                    <td><code>&lt;Navbar /&gt;</code></td>
+                </tr>
+                <tr>
+                    <td>Props</td>
+                    <td>Dışarıdan kısa veri gönder</td>
+                    <td><code>&lt;Baslik yazi="..." /&gt;</code></td>
+                </tr>
+                <tr>
+                    <td>Slot</td>
+                    <td>İçine HTML koy</td>
+                    <td><code>&lt;Kutu&gt;...&lt;/Kutu&gt;</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</Layout>
+
+<style>
+    .sayfa-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .sayfa-header h1 {
+        font-size: 2rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .sayfa-header p {
+        color: #64748b;
+        font-size: 1rem;
+    }
+
+    .adim {
+        margin-bottom: 3rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .adim-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .adim-no {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #6366f1;
+        color: white;
+        border-radius: 50%;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .adim-header h2 {
+        font-size: 1.2rem;
+        color: #1f2937;
+    }
+
+    .aciklama {
+        margin-bottom: 1rem;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    .kod-kutu {
+        margin: 0.75rem 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .kod-baslik {
+        padding: 0.4rem 0.75rem;
+        background: #eef2ff;
+        color: #6366f1;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .kod-kutu pre {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    .sonuc {
+        margin-top: 1.25rem;
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px dashed #c7d2fe;
+        border-radius: 8px;
+    }
+
+    .sonuc-baslik {
+        font-size: 0.75rem;
+        color: #6366f1;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.75rem;
+    }
+
+    .ozet-kutu {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+    }
+
+    .ozet-kutu h3 {
+        color: #1f2937;
+        margin-bottom: 1rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+
+    th {
+        text-align: left;
+        padding: 0.5rem;
+        border-bottom: 1px solid #c7d2fe;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+    td {
+        padding: 0.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+    }
+
+    @media (max-width: 768px) {
+        .sayfa-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .adim {
+            padding: 1rem;
+        }
+
+        .adim-header h2 {
+            font-size: 1rem;
+        }
+    }
+</style>

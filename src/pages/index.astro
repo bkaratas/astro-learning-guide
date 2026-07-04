@@ -1,0 +1,198 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout baslik="Ana Sayfa — Astro Kılavuzu">
+    <section class="hero">
+        <h1>Astro Kılavuzu 🚀</h1>
+        <p class="subtitle">
+            <a href="/astro-nedir">Astro</a>, hızlı ve içerik odaklı web
+            siteleri için modern bir framework. Bu kılavuz, Astro'yu adım adım
+            öğretiyor.
+        </p>
+        <a href="/astro-nedir" class="astro-nedir-btn">Astro Nedir? →</a>
+    </section>
+
+    <section class="konular">
+        <h2>📚 Konular</h2>
+
+        <div class="grid">
+            <div class="konu-kart">
+                <span class="konu-emoji">📖</span>
+                <h3>Temel Kavramlar & Dosya Anatomisi</h3>
+                <p>Astro dosya yapısı, frontmatter, template ve scoped CSS</p>
+                <a href="/temel-kavramlar" class="incele-btn">İncele →</a>
+            </div>
+
+            <div class="konu-kart">
+                <span class="konu-emoji">📁</span>
+                <h3>Routing</h3>
+                <p>File-based routing, dinamik sayfalar ve getStaticPaths</p>
+                <a href="/routing" class="incele-btn">İncele →</a>
+            </div>
+
+            <div class="konu-kart">
+                <span class="konu-emoji">🧩</span>
+                <h3>Componentler</h3>
+                <p>
+                    Tekrar kullanılabilir UI parçaları, props ve slot kavramları
+                </p>
+                <a href="/componentler" class="incele-btn">İncele →</a>
+            </div>
+
+            <div class="konu-kart">
+                <span class="konu-emoji">🏗️</span>
+                <h3>Layout Sistemi</h3>
+                <p>Ortak şablonlar, navbar, footer ve sayfa yapısı</p>
+                <a href="/layout" class="incele-btn">İncele →</a>
+            </div>
+
+            <div class="konu-kart">
+                <span class="konu-emoji">🏝️</span>
+                <h3>Islands & Frameworks</h3>
+                <p>React/Vue entegrasyonu ve interaktif adalar</p>
+                <a href="/islands" class="incele-btn">İncele →</a>
+            </div>
+        </div>
+    </section>
+</Layout>
+
+<style>
+    .hero {
+        text-align: center;
+        padding: 3rem 0;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        color: #64748b;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .subtitle a {
+        color: #6366f1;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .subtitle a:hover {
+        color: #4338ca;
+    }
+
+    .astro-nedir-btn {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.5rem 1.2rem;
+        background: #eef2ff;
+        color: #4338ca;
+        border: 1px solid #c7d2fe;
+        border-radius: 99px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .astro-nedir-btn:hover {
+        background: #6366f1;
+        color: #ffffff;
+        border-color: #6366f1;
+    }
+
+    .konular {
+        margin-top: 2rem;
+    }
+
+    .konular h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1.25rem;
+        color: #1f2937;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .konu-kart {
+        display: flex;
+        flex-direction: column;
+        padding: 1.25rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        transition: all 0.2s;
+    }
+
+    .konu-kart:hover {
+        border-color: #6366f1;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+    }
+
+    .konu-emoji {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .konu-kart h3 {
+        color: #1f2937;
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .konu-kart p {
+        color: #64748b;
+        font-size: 0.8rem;
+        flex-grow: 1;
+        margin-bottom: 1rem;
+    }
+
+    .incele-btn {
+        display: inline-block;
+        padding: 0.4rem 0.9rem;
+        background: #6366f1;
+        color: #ffffff;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+        width: fit-content;
+    }
+
+    .incele-btn:hover {
+        background: #4f46e5;
+        color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+        .hero {
+            padding: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+        }
+
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

@@ -1,0 +1,424 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout baslik="Temel Kavramlar — Astro Kılavuzu">
+    <div class="sayfa-header">
+        <h1>📖 Temel Kavramlar & Dosya Anatomisi</h1>
+        <p>Bir Astro projesinin yapısı ve .astro dosyasının 3 bölümü.</p>
+    </div>
+
+    <!-- PROJE YAPISI -->
+    <section class="bolum">
+        <h2>📁 Proje Yapısı</h2>
+        <div class="dosya-agaci">
+            <div class="satir"><span class="klasor">src/</span></div>
+            <div class="satir ic1">
+                <span class="klasor">pages/</span>
+                <span class="aciklama">→ Her dosya bir URL olur</span>
+            </div>
+            <div class="satir ic1">
+                <span class="klasor">components/</span>
+                <span class="aciklama">→ Tekrar kullanılabilir parçalar</span>
+            </div>
+            <div class="satir ic1">
+                <span class="klasor">layouts/</span>
+                <span class="aciklama">→ Sayfa şablonları</span>
+            </div>
+            <div class="satir ic1">
+                <span class="klasor">assets/</span>
+                <span class="aciklama"
+                    >→ Resimler, fontlar (optimize edilir)</span
+                >
+            </div>
+            <div class="satir">
+                <span class="klasor">public/</span>
+                <span class="aciklama"
+                    >→ Statik dosyalar (olduğu gibi kopyalanır)</span
+                >
+            </div>
+            <div class="satir">
+                <span class="dosya">astro.config.mjs</span>
+                <span class="aciklama">→ Astro ayarları</span>
+            </div>
+            <div class="satir">
+                <span class="dosya">package.json</span>
+                <span class="aciklama">→ Bağımlılıklar ve scriptler</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOSYA ANATOMISI -->
+    <section class="bolum">
+        <h2>🔬 Bir .astro Dosyasının Anatomisi</h2>
+        <p class="bolum-aciklama">
+            Her <code>.astro</code> dosyası 3 bölümden oluşur:
+        </p>
+
+        <div class="anatomi">
+            <div class="anatomi-bolum">
+                <div class="anatomi-header frontmatter-header">
+                    <span class="numara">1</span>
+                    <strong>Frontmatter</strong>
+                    <code>---</code> arası
+                </div>
+                <div class="anatomi-icerik">
+                    <p>
+                        Sunucuda çalışan JavaScript/TypeScript kodu. Import'lar,
+                        değişkenler, veri çekme işlemleri burada yapılır.
+                    </p>
+                    <pre><code>---
+                    import Navbar from '../components/Navbar.astro';
+                    const isim = "Berat";
+                    const tarih = new Date().toLocaleDateString('tr-TR');
+                    ---</code></pre>
+                </div>
+            </div>
+
+            <div class="anatomi-bolum">
+                <div class="anatomi-header template-header">
+                    <span class="numara">2</span>
+                    <strong>Template</strong>
+                    HTML kısmı
+                </div>
+                <div class="anatomi-icerik">
+                    <p>
+                        HTML yapısı. Süslü parantez <code>{"{}"}</code> ile JavaScript
+                        ifadeleri kullanabilirsin.
+                    </p>
+                    <pre><code>&lt;h1&gt;Merhaba {'{isim}'}!&lt;/h1&gt;
+                    &lt;p&gt;Bugünün tarihi: {'{tarih}'}&lt;/p&gt;
+                    &lt;Navbar /&gt;</code></pre>
+                </div>
+            </div>
+
+            <div class="anatomi-bolum">
+                <div class="anatomi-header style-header">
+                    <span class="numara">3</span>
+                    <strong>Style</strong>
+                    CSS kısmı
+                </div>
+                <div class="anatomi-icerik">
+                    <p>
+                        Scoped CSS — sadece bu dosyayı etkiler, başka dosyalara
+                        sızmaz. Ek paket gerekmez.
+                    </p>
+                    <pre><code>&lt;style&gt;
+  h1 &lbrace;
+    color: purple;  /* Sadece BU dosyadaki h1'i etkiler */
+  &rbrace;
+&lt;/style&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMEL KAVRAMLAR -->
+    <section class="bolum">
+        <h2>🧠 Temel Kavramlar</h2>
+
+        <div class="kavram-grid">
+            <div class="kavram">
+                <h3>Frontmatter</h3>
+                <p>
+                    <code>---</code> arasındaki kod. Sunucuda çalışır, tarayıcıya
+                    gitmez. Değişken tanımla, veri çek, import yap.
+                </p>
+            </div>
+
+            <div class="kavram">
+                <h3>File-based Routing</h3>
+                <p>
+                    <code>src/pages/</code> içindeki her dosya otomatik bir URL olur.
+                    Klasör yapısı = URL yapısı.
+                </p>
+            </div>
+
+            <div class="kavram">
+                <h3>Scoped CSS</h3>
+                <p>
+                    <code>&lt;style&gt;</code> yazdığın CSS sadece o dosyayı etkiler.
+                    Başka component'lere sızmaz.
+                </p>
+            </div>
+
+            <div class="kavram">
+                <h3>Zero JS</h3>
+                <p>
+                    Astro varsayılan olarak tarayıcıya JavaScript göndermez.
+                    Sonuç: saf, hızlı HTML.
+                </p>
+            </div>
+
+            <div class="kavram">
+                <h3>Component</h3>
+                <p>
+                    Bir <code>.astro</code> dosyası = bir component. Import et, <code
+                        >&lt;Navbar /&gt;</code
+                    > gibi kullan.
+                </p>
+            </div>
+
+            <div class="kavram">
+                <h3>Props & Slot</h3>
+                <p>
+                    Props = kısa veri gönder. Slot = HTML içerik koy. İkisi
+                    birlikte gerçek component'leri oluşturur.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÖNEMLİ FARK -->
+    <section class="bolum vurgu">
+        <h2>⚡ En Önemli Fark</h2>
+        <div class="karsilastirma">
+            <div class="kars-item">
+                <h4>React / Next.js</h4>
+                <p>
+                    Tüm kod tarayıcıda çalışır. JavaScript bundle gönderilir.
+                    Hydration gerekir.
+                </p>
+            </div>
+            <div class="kars-ok">vs</div>
+            <div class="kars-item astro-item">
+                <h4>Astro</h4>
+                <p>
+                    Kod sunucuda/build'de çalışır. HTML üretilir. JS sadece
+                    gerektiğinde (islands) gönderilir.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <a href="/">← Ana Sayfaya Dön</a>
+</Layout>
+
+<style>
+    .sayfa-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .sayfa-header h1 {
+        font-size: 1.8rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .sayfa-header p {
+        color: #64748b;
+    }
+
+    .bolum {
+        margin-bottom: 2.5rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .bolum h2 {
+        font-size: 1.2rem;
+        color: #1f2937;
+        margin-bottom: 1rem;
+    }
+
+    .bolum-aciklama {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Dosya Ağacı */
+    .dosya-agaci {
+        font-family: monospace;
+        font-size: 0.85rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    .satir {
+        padding: 0.3rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .ic1 {
+        padding-left: 1.5rem;
+    }
+
+    .klasor {
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+    .dosya {
+        color: #475569;
+    }
+
+    .satir .aciklama {
+        color: #94a3b8;
+        font-size: 0.8rem;
+        font-family: "Inter", sans-serif;
+    }
+
+    /* Anatomi */
+    .anatomi {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .anatomi-bolum {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .anatomi-header {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .frontmatter-header {
+        background: #eef2ff;
+        color: #4338ca;
+    }
+
+    .template-header {
+        background: #ecfdf5;
+        color: #065f46;
+    }
+
+    .style-header {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .numara {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: currentColor;
+        color: white;
+        border-radius: 50%;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .frontmatter-header .numara {
+        background: #4338ca;
+    }
+
+    .template-header .numara {
+        background: #065f46;
+    }
+
+    .style-header .numara {
+        background: #92400e;
+    }
+
+    .anatomi-icerik {
+        padding: 1rem;
+    }
+
+    .anatomi-icerik p {
+        font-size: 0.85rem;
+        color: #475569;
+        margin-bottom: 0.75rem;
+    }
+
+    /* Kavramlar */
+    .kavram-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .kavram {
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .kavram h3 {
+        font-size: 0.9rem;
+        color: #6366f1;
+        margin-bottom: 0.4rem;
+    }
+
+    .kavram p {
+        font-size: 0.8rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    /* Karşılaştırma */
+    .vurgu {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+    }
+
+    .karsilastirma {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .kars-item {
+        flex: 1;
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .kars-item h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+        color: #1f2937;
+    }
+
+    .kars-item p {
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    .astro-item {
+        border-color: #6366f1;
+        background: #f5f3ff;
+    }
+
+    .kars-ok {
+        font-weight: 700;
+        color: #94a3b8;
+        font-size: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+        .sayfa-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .kavram-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .karsilastirma {
+            flex-direction: column;
+        }
+
+        .kars-ok {
+            text-align: center;
+        }
+    }
+</style>

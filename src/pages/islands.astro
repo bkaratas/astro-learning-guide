@@ -1,0 +1,480 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Sayac from "../components/Sayac.tsx";
+import BegenButonu from "../components/BegenButonu.tsx";
+---
+
+<Layout baslik="Islands Architecture — Astro Kılavuzu">
+    <div class="sayfa-header">
+        <h1>🏝️ Islands Architecture</h1>
+        <p>Statik HTML denizinde, interaktif JavaScript adaları.</p>
+    </div>
+
+    <!-- KONSEPT -->
+    <section class="bolum">
+        <h2>💡 Ana Fikir</h2>
+        <p class="bolum-aciklama">
+            Sayfanın çoğu statik HTML. Sadece interaktif kısımlar için
+            JavaScript yüklenir.
+        </p>
+
+        <div class="diagram">
+            <div class="deniz">
+                <div class="statik-parca">Navbar (statik HTML — JS yok)</div>
+                <div class="statik-parca">
+                    Başlık ve metin (statik HTML — JS yok)
+                </div>
+                <div class="ada">🏝️ React Island — Sayaç (JS yüklendi)</div>
+                <div class="statik-parca">
+                    Daha fazla içerik (statik HTML — JS yok)
+                </div>
+                <div class="ada">
+                    🏝️ React Island — Beğen Butonu (JS yüklendi)
+                </div>
+                <div class="statik-parca">Footer (statik HTML — JS yok)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FARK GÖSTERİMİ -->
+    <section class="bolum">
+        <h2>1️⃣ client: Direktifi Olmadan (Statik)</h2>
+        <p class="bolum-aciklama">
+            React component'i <code>client:</code> olmadan kullanılırsa → sadece HTML
+            render edilir, <strong>JavaScript gönderilmez</strong>. Butonlar
+            tıklanamaz.
+        </p>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">client: direktifi YOK</div>
+            <pre><code>&lt;Sayac /&gt;  &lt;!-- Sadece HTML, tıklanamaz --&gt;</code></pre>
+        </div>
+
+        <div class="sonuc">
+            <div class="sonuc-baslik">Sonuç (tıklamayı dene — çalışmaz!):</div>
+            <Sayac />
+        </div>
+
+        <p class="uyari">
+            ⚠️ Butonlara tıkla — hiçbir şey olmaz. Çünkü JavaScript yüklenmedi.
+            Bu sadece bir HTML fotoğrafı.
+        </p>
+    </section>
+
+    <section class="bolum vurgu">
+        <h2>2️⃣ client:load ile (İnteraktif Island)</h2>
+        <p class="bolum-aciklama">
+            <code>client:load</code> eklediğinde → React JS'i yüklenir, component
+            canlanır, tıklanabilir olur.
+        </p>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">client:load direktifi VAR</div>
+            <pre><code>&lt;Sayac client:load /&gt;  &lt;!-- JS yüklenir, interaktif --&gt;</code></pre>
+        </div>
+
+        <div class="sonuc">
+            <div class="sonuc-baslik">Sonuç (tıkla — çalışıyor!):</div>
+            <Sayac client:load />
+        </div>
+
+        <p class="basari">
+            ✅ Artık butonlar çalışıyor! React JavaScript'i sadece bu component
+            için yüklendi.
+        </p>
+    </section>
+
+    <!-- BEĞEN BUTONU -->
+    <section class="bolum">
+        <h2>3️⃣ Gerçek Örnek: Beğen Butonu</h2>
+        <p class="bolum-aciklama">
+            Blog yazısı statik, ama beğen butonu interaktif olmalı. Sadece buton
+            için JS yüklenir.
+        </p>
+
+        <div class="blog-ornegi">
+            <h3>Örnek Blog Yazısı</h3>
+            <p class="blog-metin">
+                Bu bir blog yazısının içeriği. Tamamen statik HTML, JavaScript
+                yok. Hızlı yüklenir, SEO dostu. Ama aşağıdaki buton interaktif
+                bir island...
+            </p>
+            <div class="blog-aksiyon">
+                <BegenButonu client:load />
+            </div>
+        </div>
+    </section>
+
+    <!-- DİREKTİFLER -->
+    <section class="bolum">
+        <h2>4️⃣ client: Direktifleri</h2>
+        <p class="bolum-aciklama">
+            Farklı durumlar için farklı yükleme stratejileri:
+        </p>
+
+        <div class="direktif-grid">
+            <div class="direktif">
+                <code>client:load</code>
+                <p>Sayfa açılır açılmaz JS yükle</p>
+                <span class="kullanim">Hemen görünen butonlar, formlar</span>
+            </div>
+            <div class="direktif">
+                <code>client:idle</code>
+                <p>Tarayıcı boşta kalınca yükle</p>
+                <span class="kullanim">Chat widget, bildirimler</span>
+            </div>
+            <div class="direktif">
+                <code>client:visible</code>
+                <p>Ekranda görününce yükle</p>
+                <span class="kullanim">Aşağıdaki yorumlar, carousel</span>
+            </div>
+            <div class="direktif">
+                <code>client:only="react"</code>
+                <p>Sadece tarayıcıda render et</p>
+                <span class="kullanim">window/document kullanan kodlar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIBLE ÖRNEĞİ -->
+    <section class="bolum">
+        <h2>5️⃣ client:visible Örneği</h2>
+        <p class="bolum-aciklama">
+            Bu sayaç ekranda görününce yüklendi. Sayfayı aşağı kaydırmasaydın JS
+            hiç yüklenmezdi:
+        </p>
+
+        <div class="sonuc">
+            <div class="sonuc-baslik">client:visible ile yüklendi:</div>
+            <Sayac client:visible />
+        </div>
+    </section>
+
+    <!-- KURAL -->
+    <section class="bolum">
+        <h2>📐 Altın Kural</h2>
+        <div class="kural-grid">
+            <div class="kural">
+                <div class="kural-baslik">Statik içerik</div>
+                <div class="kural-aciklama">
+                    Metin, resim, navbar, footer, kart...
+                </div>
+                <div class="kural-sonuc">→ Astro component (.astro)</div>
+                <div class="kural-js">JS: 0 KB</div>
+            </div>
+            <div class="kural">
+                <div class="kural-baslik">İnteraktif içerik</div>
+                <div class="kural-aciklama">
+                    Buton, form, sayaç, dropdown, modal...
+                </div>
+                <div class="kural-sonuc">→ React/Vue + client: direktifi</div>
+                <div class="kural-js">JS: sadece o component kadar</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÖZET -->
+    <div class="ozet-kutu">
+        <h3>📋 Özet</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kavram</th>
+                    <th>Açıklama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Island</td>
+                    <td
+                        >Statik sayfada interaktif bir parça (React/Vue
+                        component + client:)</td
+                    >
+                </tr>
+                <tr>
+                    <td><code>client:load</code></td>
+                    <td>Hemen yükle — butonlar, formlar için</td>
+                </tr>
+                <tr>
+                    <td><code>client:visible</code></td>
+                    <td>Görününce yükle — performans optimizasyonu</td>
+                </tr>
+                <tr>
+                    <td>Direktif yok</td>
+                    <td>Sadece HTML — tıklanamaz, JS gönderilmez</td>
+                </tr>
+                <tr>
+                    <td>Fayda</td>
+                    <td>Sayfa hızlı (çoğu 0 JS), sadece gerekli yere JS</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</Layout>
+
+<style>
+    .sayfa-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .sayfa-header h1 {
+        font-size: 1.8rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .sayfa-header p {
+        color: #64748b;
+    }
+
+    .bolum {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .bolum h2 {
+        font-size: 1.2rem;
+        color: #1f2937;
+        margin-bottom: 0.75rem;
+    }
+
+    .bolum-aciklama {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .vurgu {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+    }
+
+    /* Diagram */
+    .deniz {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .statik-parca {
+        padding: 0.6rem 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    .ada {
+        padding: 0.6rem 1rem;
+        background: #fef3c7;
+        border: 2px solid #f59e0b;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        color: #92400e;
+        font-weight: 500;
+    }
+
+    /* Kod kutusu */
+    .kod-kutu {
+        margin: 0.75rem 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .kod-baslik {
+        padding: 0.4rem 0.75rem;
+        background: #eef2ff;
+        color: #6366f1;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .kod-kutu pre {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    /* Sonuç */
+    .sonuc {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px dashed #c7d2fe;
+        border-radius: 8px;
+    }
+
+    .sonuc-baslik {
+        font-size: 0.75rem;
+        color: #6366f1;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.75rem;
+    }
+
+    .uyari {
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        color: #dc2626;
+        font-weight: 500;
+    }
+
+    .basari {
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        color: #16a34a;
+        font-weight: 500;
+    }
+
+    /* Blog örneği */
+    .blog-ornegi {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1.5rem;
+    }
+
+    .blog-ornegi h3 {
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .blog-metin {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+    }
+
+    .blog-aksiyon {
+        padding-top: 0.75rem;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    /* Direktifler */
+    .direktif-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .direktif {
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .direktif code {
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .direktif p {
+        color: #475569;
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+    }
+
+    .kullanim {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-style: italic;
+    }
+
+    /* Kural */
+    .kural-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .kural {
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .kural-baslik {
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .kural-aciklama {
+        color: #64748b;
+        font-size: 0.8rem;
+    }
+
+    .kural-sonuc {
+        margin-top: 0.5rem;
+        color: #6366f1;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .kural-js {
+        margin-top: 0.3rem;
+        font-size: 0.7rem;
+        color: #16a34a;
+        font-weight: 500;
+    }
+
+    /* Özet */
+    .ozet-kutu {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+    }
+
+    .ozet-kutu h3 {
+        color: #1f2937;
+        margin-bottom: 1rem;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+
+    th {
+        text-align: left;
+        padding: 0.5rem;
+        border-bottom: 1px solid #c7d2fe;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+    td {
+        padding: 0.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+    }
+
+    @media (max-width: 768px) {
+        .sayfa-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .direktif-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .kural-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

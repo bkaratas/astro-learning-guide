@@ -1,0 +1,441 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout baslik="Astro Nedir? — Astro Kılavuzu">
+    <div class="sayfa-header">
+        <h1>🚀 Astro Nedir?</h1>
+        <p>Hızlı, içerik odaklı web siteleri için modern bir framework.</p>
+    </div>
+
+    <!-- ANA FİKİR -->
+    <section class="bolum vurgu">
+        <h2>Tek Cümleyle</h2>
+        <p class="buyuk-yazi">
+            Astro, varsayılan olarak <strong>sıfır JavaScript</strong> gönderen, içerik
+            odaklı siteler için tasarlanmış bir web framework'üdür.
+        </p>
+    </section>
+
+    <!-- ÖZELLİKLER -->
+    <section class="bolum">
+        <h2>✨ Temel Özellikleri</h2>
+
+        <div class="ozellik-grid">
+            <div class="ozellik">
+                <span class="ozellik-ikon">⚡</span>
+                <h3>Varsayılan Sıfır JS</h3>
+                <p>
+                    Astro sayfaları saf HTML olarak teslim edilir. Tarayıcıya
+                    JavaScript gönderilmez — ta ki sen isteyana kadar.
+                </p>
+            </div>
+
+            <div class="ozellik">
+                <span class="ozellik-ikon">🏝️</span>
+                <h3>Islands Architecture</h3>
+                <p>
+                    Sayfanın interaktif kısımları bağımsız "adalar" olarak
+                    çalışır. Geri kalan statik kalır. Böylece sadece gerekli JS
+                    yüklenir.
+                </p>
+            </div>
+
+            <div class="ozellik">
+                <span class="ozellik-ikon">🧩</span>
+                <h3>Framework Agnostik</h3>
+                <p>
+                    React, Vue, Svelte, Solid, Preact — istediğin framework'ü
+                    kullan. Hatta aynı projede birden fazlasını karıştır.
+                </p>
+            </div>
+
+            <div class="ozellik">
+                <span class="ozellik-ikon">📁</span>
+                <h3>File-based Routing</h3>
+                <p>
+                    Dosya oluştur, sayfa hazır. Ekstra router yapılandırması
+                    yok. Klasör yapısı = URL yapısı.
+                </p>
+            </div>
+
+            <div class="ozellik">
+                <span class="ozellik-ikon">🎨</span>
+                <h3>Scoped CSS</h3>
+                <p>
+                    Her component'in CSS'i otomatik olarak sadece kendisini
+                    etkiler. Ek paket veya yapılandırma gerektirmez.
+                </p>
+            </div>
+
+            <div class="ozellik">
+                <span class="ozellik-ikon">📝</span>
+                <h3>İçerik Odaklı</h3>
+                <p>
+                    Blog, dokümantasyon, marketing, e-ticaret — içerik ağırlıklı
+                    siteler için optimize edilmiş.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KARŞILAŞTIRMA -->
+    <section class="bolum">
+        <h2>⚔️ Diğerlerinden Farkı</h2>
+
+        <div class="tablo-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Astro</th>
+                        <th>Next.js</th>
+                        <th>React (CRA/Vite)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Varsayılan JS</td>
+                        <td class="iyi">0 KB</td>
+                        <td class="kotu">~80-200 KB</td>
+                        <td class="kotu">~150-300 KB</td>
+                    </tr>
+                    <tr>
+                        <td>Render</td>
+                        <td>Statik HTML (SSG)</td>
+                        <td>SSR + Hydration</td>
+                        <td>Client-side (SPA)</td>
+                    </tr>
+                    <tr>
+                        <td>Framework</td>
+                        <td class="iyi">Hepsi (React, Vue, Svelte...)</td>
+                        <td>Sadece React</td>
+                        <td>Sadece React</td>
+                    </tr>
+                    <tr>
+                        <td>SEO</td>
+                        <td class="iyi">Mükemmel (statik HTML)</td>
+                        <td>İyi (SSR)</td>
+                        <td class="kotu">Zayıf (JS ile render)</td>
+                    </tr>
+                    <tr>
+                        <td>Interaktivite</td>
+                        <td>Opt-in (island)</td>
+                        <td>Tam sayfa hydration</td>
+                        <td>Her şey interaktif</td>
+                    </tr>
+                    <tr>
+                        <td>İdeal kullanım</td>
+                        <td>İçerik siteleri</td>
+                        <td>Full-stack uygulamalar</td>
+                        <td>SPA / Dashboard</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- NE ZAMAN ASTRO -->
+    <section class="bolum">
+        <h2>✅ Astro Ne Zaman Doğru Seçim?</h2>
+        <div class="iki-kolon">
+            <div class="kolon evet">
+                <h3>Astro kullan</h3>
+                <ul>
+                    <li>Blog / dokümantasyon</li>
+                    <li>Marketing / landing page</li>
+                    <li>E-ticaret vitrin</li>
+                    <li>Portföy sitesi</li>
+                    <li>SEO önemli</li>
+                    <li>Performans kritik</li>
+                </ul>
+            </div>
+            <div class="kolon hayir">
+                <h3>Astro yetersiz kalır</h3>
+                <ul>
+                    <li>Tam SPA (dashboard, admin panel)</li>
+                    <li>Gerçek zamanlı uygulama (chat, canlı veri)</li>
+                    <li>Çok yoğun client-side interaksiyon</li>
+                    <li>Login sonrası tüm sayfa dinamik</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERFORMANS -->
+    <section class="bolum vurgu">
+        <h2>📊 Performans Farkı</h2>
+        <p class="bolum-aciklama">
+            Aynı blog sayfası için tarayıcıya gönderilen JavaScript:
+        </p>
+
+        <div class="bar-chart">
+            <div class="bar-item">
+                <span class="bar-label">Astro</span>
+                <div class="bar-track">
+                    <div class="bar-fill astro-bar" style="width: 5%"></div>
+                </div>
+                <span class="bar-value">~0 KB</span>
+            </div>
+            <div class="bar-item">
+                <span class="bar-label">React SPA</span>
+                <div class="bar-track">
+                    <div class="bar-fill react-bar" style="width: 85%"></div>
+                </div>
+                <span class="bar-value">~150 KB</span>
+            </div>
+            <div class="bar-item">
+                <span class="bar-label">Next.js</span>
+                <div class="bar-track">
+                    <div class="bar-fill next-bar" style="width: 75%"></div>
+                </div>
+                <span class="bar-value">~90 KB</span>
+            </div>
+            <div class="bar-item">
+                <span class="bar-label">SvelteKit</span>
+                <div class="bar-track">
+                    <div class="bar-fill svelte-bar" style="width: 35%"></div>
+                </div>
+                <span class="bar-value">~45 KB</span>
+            </div>
+        </div>
+    </section>
+
+    <a href="/">← Ana Sayfaya Dön</a>
+</Layout>
+
+<style>
+    .sayfa-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .sayfa-header h1 {
+        font-size: 1.8rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .sayfa-header p {
+        color: #64748b;
+    }
+
+    .bolum {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .bolum h2 {
+        font-size: 1.2rem;
+        color: #1f2937;
+        margin-bottom: 0.75rem;
+    }
+
+    .bolum-aciklama {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .vurgu {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+    }
+
+    .buyuk-yazi {
+        font-size: 1.1rem;
+        color: #374151;
+        line-height: 1.7;
+    }
+
+    /* Özellikler */
+    .ozellik-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .ozellik {
+        padding: 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .ozellik-ikon {
+        font-size: 1.3rem;
+    }
+
+    .ozellik h3 {
+        font-size: 0.9rem;
+        color: #1f2937;
+        margin: 0.4rem 0 0.3rem;
+    }
+
+    .ozellik p {
+        font-size: 0.8rem;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    /* Tablo */
+    .tablo-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+    }
+
+    th {
+        text-align: left;
+        padding: 0.6rem;
+        background: #eef2ff;
+        color: #4338ca;
+        font-weight: 600;
+        border-bottom: 1px solid #c7d2fe;
+    }
+
+    td {
+        padding: 0.6rem;
+        border-bottom: 1px solid #e2e8f0;
+        color: #475569;
+    }
+
+    .iyi {
+        color: #16a34a;
+        font-weight: 600;
+    }
+
+    .kotu {
+        color: #dc2626;
+    }
+
+    /* İki kolon */
+    .iki-kolon {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .kolon {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .kolon.evet {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+    }
+
+    .kolon.hayir {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+    }
+
+    .kolon h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        color: #1f2937;
+    }
+
+    .kolon ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .kolon li {
+        font-size: 0.8rem;
+        padding: 0.25rem 0;
+        color: #475569;
+    }
+
+    .kolon.evet li::before {
+        content: "✓ ";
+        color: #16a34a;
+        font-weight: 700;
+    }
+
+    .kolon.hayir li::before {
+        content: "✗ ";
+        color: #dc2626;
+        font-weight: 700;
+    }
+
+    /* Bar chart */
+    .bar-chart {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .bar-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .bar-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #475569;
+        min-width: 70px;
+    }
+
+    .bar-track {
+        flex: 1;
+        height: 1.25rem;
+        background: #e2e8f0;
+        border-radius: 99px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        transition: width 0.5s;
+    }
+
+    .astro-bar {
+        background: #6366f1;
+    }
+    .react-bar {
+        background: #61dafb;
+    }
+    .next-bar {
+        background: #f59e0b;
+    }
+    .svelte-bar {
+        background: #f97316;
+    }
+
+    .bar-value {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #64748b;
+        min-width: 50px;
+    }
+
+    @media (max-width: 768px) {
+        .sayfa-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .ozellik-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .iki-kolon {
+            grid-template-columns: 1fr;
+        }
+
+        .bar-label {
+            min-width: 55px;
+            font-size: 0.7rem;
+        }
+    }
+</style>

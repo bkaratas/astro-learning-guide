@@ -1,0 +1,382 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout baslik="Routing — Astro Kılavuzu">
+    <div class="sayfa-header">
+        <h1>📁 Routing (Sayfa Yönlendirme)</h1>
+        <p>
+            Astro'da dosya yapısı = URL yapısı. Klasöre dosya koy, otomatik
+            sayfa olsun.
+        </p>
+    </div>
+
+    <!-- TEMEL KURAL -->
+    <section class="bolum">
+        <h2>📌 Temel Kural</h2>
+        <p class="bolum-aciklama">
+            <code>src/pages/</code> içindeki her <code>.astro</code> dosyası otomatik
+            olarak bir URL olur. Ekstra yapılandırma yok.
+        </p>
+
+        <div class="esleme">
+            <div class="esleme-satir">
+                <span class="dosya-yol"
+                    >src/pages/<strong>index.astro</strong></span
+                >
+                <span class="ok">→</span>
+                <span class="url">/</span>
+            </div>
+            <div class="esleme-satir">
+                <span class="dosya-yol"
+                    >src/pages/<strong>hakkimda.astro</strong></span
+                >
+                <span class="ok">→</span>
+                <span class="url">/hakkimda</span>
+            </div>
+            <div class="esleme-satir">
+                <span class="dosya-yol"
+                    >src/pages/blog/<strong>index.astro</strong></span
+                >
+                <span class="ok">→</span>
+                <span class="url">/blog</span>
+            </div>
+            <div class="esleme-satir">
+                <span class="dosya-yol"
+                    >src/pages/blog/<strong>[slug].astro</strong></span
+                >
+                <span class="ok">→</span>
+                <span class="url">/blog/herhangi-bir-sey</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATİK SAYFALAR -->
+    <section class="bolum">
+        <h2>1️⃣ Statik Sayfalar</h2>
+        <p class="bolum-aciklama">En basit hali: dosya oluştur, sayfa hazır.</p>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/pages/hakkimda.astro</div>
+            <pre><code>---
+import Layout from '../layouts/Layout.astro';
+---
+
+&lt;Layout&gt;
+  &lt;h1&gt;Hakkımda&lt;/h1&gt;
+  &lt;p&gt;Merhaba, ben Berat!&lt;/p&gt;
+&lt;/Layout&gt;</code></pre>
+        </div>
+
+        <p class="sonuc-text">
+            Bu dosya <code>/hakkimda</code> URL'inde erişilebilir olur. Hepsi bu.
+        </p>
+    </section>
+
+    <!-- NESTED ROUTES -->
+    <section class="bolum">
+        <h2>2️⃣ İç İçe Sayfalar (Nested Routes)</h2>
+        <p class="bolum-aciklama">
+            Klasör oluşturarak iç içe URL'ler yaparsın.
+        </p>
+
+        <div class="dosya-agaci">
+            <div class="satir"><span class="klasor">src/pages/</span></div>
+            <div class="satir ic1">
+                <span class="dosya">index.astro</span>
+                <span class="aciklama">→ /</span>
+            </div>
+            <div class="satir ic1"><span class="klasor">blog/</span></div>
+            <div class="satir ic2">
+                <span class="dosya">index.astro</span>
+                <span class="aciklama">→ /blog</span>
+            </div>
+            <div class="satir ic2">
+                <span class="dosya">ilk-yazi.astro</span>
+                <span class="aciklama">→ /blog/ilk-yazi</span>
+            </div>
+            <div class="satir ic2">
+                <span class="dosya">ikinci-yazi.astro</span>
+                <span class="aciklama">→ /blog/ikinci-yazi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DİNAMİK ROUTES -->
+    <section class="bolum">
+        <h2>3️⃣ Dinamik Sayfalar</h2>
+        <p class="bolum-aciklama">
+            Her blog yazısı için ayrı dosya oluşturmak yerine, <code
+                >[parametre].astro</code
+            > ile tek dosyadan birden fazla sayfa üret.
+        </p>
+
+        <div class="kod-kutu">
+            <div class="kod-baslik">src/pages/blog/[slug].astro</div>
+            <pre><code>---
+export function getStaticPaths() {'{\n  return [\n    { params: { slug: "ilk-yazi" }, props: { baslik: "İlk Yazı" } },\n    { params: { slug: "ikinci-yazi" }, props: { baslik: "İkinci Yazı" } },\n  ];\n}'}
+
+const {'{ baslik }'} = Astro.props;
+const {'{ slug }'} = Astro.params;
+---
+
+&lt;h1&gt;{'{baslik}'}&lt;/h1&gt;
+&lt;p&gt;Bu sayfanın slug'ı: {'{slug}'}&lt;/p&gt;</code></pre>
+        </div>
+
+        <div class="bilgi-kutu">
+            <strong>getStaticPaths() ne yapıyor?</strong>
+            <p>
+                Astro statik site ürettiği için, build zamanında tüm sayfaları
+                bilmesi gerekir. Bu fonksiyon "şu URL'leri oluştur" der.
+            </p>
+        </div>
+    </section>
+
+    <!-- CANLI ÖRNEK -->
+    <section class="bolum vurgu">
+        <h2>🔗 Bu Sitedeki Örnekler</h2>
+        <p class="bolum-aciklama">Bu projede routing'in çalışan örnekleri:</p>
+
+        <div class="ornek-grid">
+            <a href="/" class="ornek">
+                <span class="ornek-url">/</span>
+                <span class="ornek-dosya">pages/index.astro</span>
+            </a>
+            <a href="/hakkimda" class="ornek">
+                <span class="ornek-url">/hakkimda</span>
+                <span class="ornek-dosya">pages/hakkimda.astro</span>
+            </a>
+            <a href="/blog" class="ornek">
+                <span class="ornek-url">/blog</span>
+                <span class="ornek-dosya">pages/blog/index.astro</span>
+            </a>
+            <a href="/blog/astroya-giris" class="ornek">
+                <span class="ornek-url">/blog/astroya-giris</span>
+                <span class="ornek-dosya">pages/blog/[slug].astro</span>
+            </a>
+        </div>
+    </section>
+
+    <a href="/">← Ana Sayfaya Dön</a>
+</Layout>
+
+<style>
+    .sayfa-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .sayfa-header h1 {
+        font-size: 1.8rem;
+        color: #1f2937;
+        margin-bottom: 0.5rem;
+    }
+
+    .sayfa-header p {
+        color: #64748b;
+    }
+
+    .bolum {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+    }
+
+    .bolum h2 {
+        font-size: 1.2rem;
+        color: #1f2937;
+        margin-bottom: 0.75rem;
+    }
+
+    .bolum-aciklama {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Eşleme tablosu */
+    .esleme {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    .esleme-satir {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        font-family: monospace;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .esleme-satir:last-child {
+        border-bottom: none;
+    }
+
+    .dosya-yol {
+        color: #475569;
+        flex: 1;
+    }
+
+    .ok {
+        color: #6366f1;
+        font-weight: 700;
+    }
+
+    .url {
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+    /* Dosya ağacı */
+    .dosya-agaci {
+        font-family: monospace;
+        font-size: 0.85rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    .satir {
+        padding: 0.3rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .ic1 {
+        padding-left: 1.5rem;
+    }
+    .ic2 {
+        padding-left: 3rem;
+    }
+
+    .klasor {
+        color: #6366f1;
+        font-weight: 600;
+    }
+    .dosya {
+        color: #475569;
+    }
+
+    .satir .aciklama {
+        color: #94a3b8;
+        font-size: 0.8rem;
+        font-family: "Inter", sans-serif;
+    }
+
+    /* Kod kutusu */
+    .kod-kutu {
+        margin: 0.75rem 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .kod-baslik {
+        padding: 0.4rem 0.75rem;
+        background: #eef2ff;
+        color: #6366f1;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .kod-kutu pre {
+        margin: 0;
+        border: none;
+        border-radius: 0;
+    }
+
+    .sonuc-text {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+        color: #475569;
+    }
+
+    /* Bilgi kutusu */
+    .bilgi-kutu {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 8px;
+    }
+
+    .bilgi-kutu strong {
+        color: #4338ca;
+        font-size: 0.85rem;
+    }
+
+    .bilgi-kutu p {
+        color: #475569;
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+    }
+
+    /* Vurgu */
+    .vurgu {
+        background: #eef2ff;
+        border-color: #c7d2fe;
+    }
+
+    /* Örnekler */
+    .ornek-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .ornek {
+        display: flex;
+        flex-direction: column;
+        padding: 0.75rem 1rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .ornek:hover {
+        border-color: #6366f1;
+        transform: translateY(-1px);
+    }
+
+    .ornek-url {
+        font-family: monospace;
+        font-size: 0.85rem;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+    .ornek-dosya {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 0.2rem;
+    }
+
+    @media (max-width: 768px) {
+        .sayfa-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .esleme-satir {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+
+        .ornek-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
